@@ -781,7 +781,7 @@
       let session = null;
 
       async function loadArchive() {
-        const { data, error } = await db.from('alzmat_news').select('*')
+        const { data, error } = await db.from('diraa_news').select('*')
           .order('created_at', { ascending: false }).limit(50);
         if (error) return msg('تعذر تحميل الأرشيف');
         rows = data;
@@ -834,9 +834,9 @@
           const path = `${session.user.id}/${Date.now()}.jpg`;
           // toBlob بدل fetch لرابط data: الذي قد يرفضه بعض المتصفحات
           const blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.92));
-          const upload = await db.storage.from('alzmat-news').upload(path, blob, { contentType: 'image/jpeg' });
+          const upload = await db.storage.from('diraa-news').upload(path, blob, { contentType: 'image/jpeg' });
           if (upload.error) throw upload.error;
-          const { error } = await db.from('alzmat_news').insert({ ...news, image_path: path });
+          const { error } = await db.from('diraa_news').insert({ ...news, image_path: path });
           if (error) throw error;
           lastSaved = image;
           msg('تم حفظ الخبر وصورته في الأرشيف');
@@ -852,7 +852,7 @@
       $('savedImageBtn').addEventListener('click', async () => {
         const r = rows.find((x) => String(x.id) === $('archiveSelect').value);
         if (!r?.image_path) return;
-        const { data, error } = await db.storage.from('alzmat-news')
+        const { data, error } = await db.storage.from('diraa-news')
           .createSignedUrl(r.image_path, 60, { download: `درع-الوطن-${r.theme}-${r.id}.jpg` });
         if (error) return msg('تعذر تنزيل الصورة');
         const link = document.createElement('a');
