@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مولّد قالب ALZMAT الإخباري</title>
+  <title>مولّد قالب مؤسسة درع الوطن الإخباري</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
@@ -260,7 +260,7 @@
 <body>
   <div class="app">
     <aside class="controls">
-      <h1>إعدادات قالب ALZMAT</h1>
+      <h1>إعدادات قالب مؤسسة درع الوطن</h1>
       <p>بدّل فوراً بين قالب «تصريح» الأزرق الداكن وقالب «عاجل» الأحمر وقالب «خبر» الأزرق الملكي، وارفع صورة الخلفية لتصديرها بجودة عالية.</p>
 
       <div>
@@ -755,7 +755,7 @@
     downloadBtn.addEventListener('click', () => {
       renderTemplate();
       const link = document.createElement('a');
-      link.download = `alzmat-${currentTheme}-${Date.now()}.png`;
+      link.download = `درع-الوطن-${currentTheme}-${Date.now()}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
     });
@@ -853,7 +853,7 @@
         const r = rows.find((x) => String(x.id) === $('archiveSelect').value);
         if (!r?.image_path) return;
         const { data, error } = await db.storage.from('alzmat-news')
-          .createSignedUrl(r.image_path, 60, { download: `alzmat-${r.theme}-${r.id}.jpg` });
+          .createSignedUrl(r.image_path, 60, { download: `درع-الوطن-${r.theme}-${r.id}.jpg` });
         if (error) return msg('تعذر تنزيل الصورة');
         const link = document.createElement('a');
         link.href = data.signedUrl;
